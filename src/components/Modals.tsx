@@ -18,7 +18,7 @@ export interface FieldDef {
   hint?: string;
 }
 
-const SWATCHES = ['#6a4cf5', '#0284c7', '#059669', '#ca8a04', '#ea580c', '#db2777', '#0d9488', '#64748b'];
+const SWATCHES = ['#1d9e75', '#0f6e56', '#2d6e63', '#1f4f47', '#2f7d5a', '#14776b', '#5c7f2f', '#3b7d6e'];
 
 export function FormModal({
   title,

@@ -7,6 +7,7 @@ import { go, setQuery, taskHref, type Route } from '../router';
 import { cx, diffDays, fmtDue, fmtRel, firstName, todayYmd } from '../utils';
 import { Avatar, Empty, Field, Icon, PriorityBadge, Skeleton, StatusPill, useFakeLoading } from '../components/ui';
 import { useShell } from '../components/Shell';
+import { HeroArt, WorkflowGuide } from '../components/HomeArt';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../mock/seed';
 
 // ============================================================ Home
@@ -44,12 +45,24 @@ export function HomePage() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <h1>
-          {greet}, {firstName(me.name)}
-        </h1>
-        <p className="muted">Here’s what’s happening in {org.name}.</p>
-      </div>
+      <section className="home-hero">
+        <div className="home-hero-text">
+          <span className="eyebrow home-hero-eyebrow">NevTan Workspace</span>
+          <h1>
+            {greet}, {firstName(me.name)}
+          </h1>
+          <p>Here’s what’s happening in {org.name}. Plan it, track it, ship it — together.</p>
+          <div className="home-hero-actions">
+            <button className="btn btn-primary" onClick={() => shell.openCreateTask()}>
+              <Icon name="plus" size={15} /> New task
+            </button>
+            <a className="btn" href="#/my-tasks">
+              <Icon name="check" size={15} /> My tasks
+            </a>
+          </div>
+        </div>
+        <HeroArt />
+      </section>
       {loading ? (
         <Skeleton rows={6} />
       ) : (
@@ -82,7 +95,7 @@ export function HomePage() {
             </section>
             <div className="stack">
               {workspace && (
-                <section className="panel">
+                <section className="panel panel-green">
                   <div className="panel-head">
                     <h2>{workspace.name}</h2>
                     <span className="muted small">{wsTasks.length} tasks</span>
@@ -115,7 +128,7 @@ export function HomePage() {
                   </div>
                 </section>
               )}
-              <section className="panel">
+              <section className="panel panel-green">
                 <div className="panel-head">
                   <h2>Recent activity</h2>
                 </div>
@@ -137,6 +150,7 @@ export function HomePage() {
               </section>
             </div>
           </div>
+          <WorkflowGuide />
         </>
       )}
     </div>
@@ -573,7 +587,7 @@ export function SettingsPage() {
   const [title, setTitle] = useState(me.title ?? '');
   const admin = org ? api.canAdmin(db, me.id, org.id) : false;
   const statuses = workspace ? api.workspaceStatuses(db, me.id, workspace.id) : [];
-  const COLORS = ['#6a4cf5', '#0284c7', '#059669', '#ca8a04', '#ea580c', '#db2777', '#0d9488', '#64748b'];
+  const COLORS = ['#1d9e75', '#0f6e56', '#2d6e63', '#1f4f47', '#2f7d5a', '#14776b', '#5c7f2f', '#3b7d6e'];
 
   return (
     <div className="page">

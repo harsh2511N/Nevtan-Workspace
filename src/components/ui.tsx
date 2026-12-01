@@ -159,11 +159,31 @@ export function Icon({ name, size = 16, className }: { name: IconName | string; 
 }
 
 export function Logo({ size = 28 }: { size?: number }) {
+  const gid = `nv-${size}`;
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--accent)" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="icon">
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#1d9e75" />
+          <stop offset="1" stopColor="#0f6e56" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="7" fill={`url(#${gid})`} />
       <path d="M9 23V9l14 14V9" stroke="white" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+/** NevTan house lockup: mark + name, with the product word in brand green. */
+export function Wordmark({ size = 28 }: { size?: number }) {
+  return (
+    <span className="wordmark">
+      <Logo size={size} />
+      <span className="wordmark-text">
+        <span className="wordmark-name">NevTan</span>
+        <span className="wordmark-product">Workspace</span>
+      </span>
+    </span>
   );
 }
 

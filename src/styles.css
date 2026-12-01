@@ -1,69 +1,106 @@
-/* Nevtan Workspace — original visual identity: slate neutrals, restrained violet accent. */
+/* NevTan Workspace — brand system derived from cloud.nevtan.com.
+   Warm paper surfaces, emerald/forest green accent, Geist type, tight radii. */
 :root {
-  --bg: #f5f6f8;
+  /* paper — warm cream neutrals */
+  --bg: #fbf9f4;
   --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --surface-3: #e9ecf1;
-  --sidebar: #fafbfc;
-  --border: #e2e6ec;
-  --border-strong: #cdd3dc;
-  --text: #1a2030;
-  --text-2: #4f5869;
-  --text-3: #7c8595;
-  --accent: #6a4cf5;
-  --accent-hover: #5838e6;
-  --accent-soft: #f0ecff;
-  --accent-text: #4f30d6;
-  --danger: #c9341f;
-  --danger-soft: #fdedea;
-  --warn: #b45309;
-  --warn-soft: #fef5e6;
-  --good: #15803d;
-  --good-soft: #e9f7ee;
-  --info-soft: #eef3ff;
-  --p-urgent: #c9341f;
-  --p-high: #c2560c;
-  --p-normal: #2f5fd0;
-  --p-low: #6b7280;
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 16px rgba(16, 24, 40, 0.08);
-  --shadow-lg: 0 12px 40px rgba(16, 24, 40, 0.18);
-  --radius: 8px;
-  --radius-sm: 6px;
-  --focus: 0 0 0 3px rgba(106, 76, 245, 0.4);
-  --sidebar-w: 260px;
+  --surface-2: #f0ece3;
+  --surface-3: #e7e2d5;
+  --sidebar: #f5f2eb;
+  --border: #e4dfd2;
+  --border-strong: #cfc8b6;
+
+  /* ink — warm near-black */
+  --text: #0a0a0a;
+  --text-2: #5b5a55;
+  --text-3: #8a8881;
+
+  /* accent — NevTan emerald */
+  --accent: #1d9e75;
+  --accent-hover: #0f6e56;
+  --accent-soft: rgba(29, 158, 117, 0.1);
+  --accent-text: #0f6e56;
+  --brand-deep: #1f4f47;
+  --brand-mid: #2d6e63;
+  --brand-mint: #d9f5ec;
+
+  /* signals */
+  --danger: #a72525;
+  --danger-soft: #fbeceb;
+  --warn: #9a6a13;
+  --warn-soft: #faf2e2;
+  --good: #1f7a3d;
+  --good-soft: #e6f4ea;
+  --info-soft: #e8f4f0;
+
+  /* priority */
+  --p-urgent: #a72525;
+  --p-high: #9a6a13;
+  --p-normal: #2d6e63;
+  --p-low: #8a8881;
+
+  --shadow-sm: 0 1px 2px rgba(31, 79, 71, 0.06);
+  --shadow: 0 1px 2px rgba(31, 79, 71, 0.05), 0 6px 16px rgba(31, 79, 71, 0.08);
+  --shadow-lg: 0 16px 48px rgba(16, 32, 28, 0.18);
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+  --focus: 0 0 0 3px rgba(29, 158, 117, 0.35);
+
+  --font: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --primary: #2d6e63;
+  --primary-hover: #1f4f47;
+  --primary-ink: #ffffff;
+
+  --sidebar-w: 264px;
   --drawer-w: 560px;
-  --topbar-h: 52px;
+  --topbar-h: 56px;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #11141b;
-  --surface: #181c25;
-  --surface-2: #1f2430;
-  --surface-3: #282e3b;
-  --sidebar: #141821;
-  --border: #2a303d;
-  --border-strong: #3a4252;
-  --text: #e8ebf2;
-  --text-2: #b2b9c7;
-  --text-3: #8a92a3;
-  --accent: #8b72ff;
-  --accent-hover: #9d87ff;
-  --accent-soft: #2a2350;
-  --accent-text: #b8a8ff;
-  --danger: #f2705c;
-  --danger-soft: #3a1f1c;
-  --warn: #f0a640;
-  --warn-soft: #3a2d17;
-  --good: #4ccf7c;
-  --good-soft: #17301f;
-  --info-soft: #1d2540;
-  --p-urgent: #f2705c;
-  --p-high: #f59a4c;
-  --p-normal: #7ea2ff;
-  --p-low: #9aa2b1;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --bg: #0e1211;
+  --surface: #161b19;
+  --surface-2: #1d2421;
+  --surface-3: #262e2a;
+  --sidebar: #111514;
+  --border: #28302c;
+  --border-strong: #3a443f;
+
+  --text: #ece9e0;
+  --text-2: #b0ada3;
+  --text-3: #85837b;
+
+  --accent: #2fc294;
+  --accent-hover: #4fd6ab;
+  --accent-soft: rgba(47, 194, 148, 0.14);
+  --accent-text: #5fd9b1;
+  --brand-deep: #0f3d35;
+  --brand-mid: #2d6e63;
+  --brand-mint: #123a31;
+
+  --danger: #e36a5c;
+  --danger-soft: #35201d;
+  --warn: #d9a441;
+  --warn-soft: #332919;
+  --good: #4fc27a;
+  --good-soft: #16301f;
+  --info-soft: #142b26;
+
+  --p-urgent: #e36a5c;
+  --p-high: #d9a441;
+  --p-normal: #5bb9a4;
+  --p-low: #85837b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --focus: 0 0 0 3px rgba(47, 194, 148, 0.35);
+  --primary: #2fc294;
+  --primary-hover: #4fd6ab;
+  --primary-ink: #0b0f0e;
   color-scheme: dark;
 }
 
@@ -77,31 +114,51 @@ body,
 }
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font);
   font-size: 14px;
   line-height: 1.45;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.2;
+  font-family: var(--font);
 }
 h1 {
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.028em;
 }
 h2 {
   font-size: 15px;
-  font-weight: 620;
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 h3 {
   font-size: 13px;
-  font-weight: 620;
+  font-weight: 700;
+  letter-spacing: -0.008em;
+}
+/* NevTan eyebrow: uppercase micro-label, used for nav headings and table heads */
+.eyebrow,
+.nav-heading,
+.bucket-title,
+.data-table thead th,
+.task-table thead th,
+.column-title {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+.data-table thead th,
+.task-table thead th {
+  color: var(--text-3);
 }
 p {
   margin: 0;
@@ -118,7 +175,7 @@ button {
   color: inherit;
 }
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   background: var(--surface-2);
   padding: 1px 5px;
@@ -237,11 +294,12 @@ code {
   gap: 6px;
   height: 34px;
   padding: 0 14px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
-  font-weight: 550;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none !important;
@@ -263,12 +321,13 @@ code {
   width: 100%;
 }
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .btn-primary-soft {
   background: var(--accent-soft);
@@ -631,7 +690,7 @@ kbd {
   margin-bottom: 18px;
 }
 .auth-aside {
-  background: linear-gradient(160deg, #2a1d78, #5b3ff0 60%, #7b64ff);
+  background: linear-gradient(155deg, #0b2f29 0%, #1f4f47 45%, #2d6e63 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -645,35 +704,6 @@ kbd {
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 24px;
-}
-.auth-aside ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 32px;
-  display: grid;
-  gap: 12px;
-  font-size: 15px;
-}
-.auth-aside li {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  opacity: 0.95;
-}
-.auth-preview {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  padding: 8px;
-}
-.auth-preview-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 4px 0;
 }
 .demo-box {
   border: 1px dashed var(--border-strong);
@@ -804,10 +834,10 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   color: var(--text-3);
   padding: 4px 8px 4px 10px;
   height: 28px;
@@ -923,7 +953,7 @@ kbd {
   gap: 10px;
   padding: 0 16px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--sidebar);
 }
 .topbar-title {
   font-weight: 600;
@@ -945,8 +975,8 @@ kbd {
   width: 260px;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
+  border-radius: var(--radius);
+  background: var(--surface);
   color: var(--text-3);
   cursor: pointer;
 }
@@ -1202,10 +1232,10 @@ kbd {
   margin-top: 14px;
 }
 .bucket-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.09em;
   color: var(--text-2);
   padding: 4px 0;
 }
@@ -2265,8 +2295,8 @@ kbd {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #1d2230;
-  color: #fff;
+  background: #15201c;
+  color: #f2f0e8;
   padding: 10px 8px 10px 14px;
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
@@ -2278,20 +2308,20 @@ kbd {
   flex: 1;
 }
 .toast .icon-btn {
-  color: #c6cbd6;
+  color: #b9c4bd;
 }
 .toast .icon-btn:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
 .toast-success {
-  border-left-color: #22c55e;
+  border-left-color: #2fc294;
 }
 .toast-error {
-  border-left-color: #f2705c;
+  border-left-color: #e36a5c;
 }
 [data-theme='dark'] .toast {
-  background: #2a3040;
+  background: #243029;
 }
 
 /* ---------- inbox / members / settings */
@@ -2516,5 +2546,854 @@ kbd {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ======================================================================
+   NevTan brand layer — lockup, chrome accents and surface polish.
+   Loaded last so it refines the base component styles above.
+   ====================================================================== */
+
+/* ---------- lockup */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.wordmark-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+.wordmark-name {
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.wordmark-product {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  color: var(--accent);
+}
+.auth-brand {
+  font-weight: inherit;
+  font-size: inherit;
+  margin-bottom: 22px;
+}
+.sidebar-brand {
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+/* ---------- selection & scrollbars carry the brand green */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.sidebar-scroll,
+.content,
+.drawer,
+.board {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+.sidebar-scroll::-webkit-scrollbar,
+.content::-webkit-scrollbar,
+.drawer::-webkit-scrollbar,
+.board::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb,
+.content::-webkit-scrollbar-thumb,
+.drawer::-webkit-scrollbar-thumb,
+.board::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+/* ---------- active nav gets a green rail, the way NevTan marks state */
+.nav-row.active {
+  background: var(--accent-soft);
+  position: relative;
+}
+.nav-row.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 2.5px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+.nav-row.active .nav-link {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+/* ---------- panels and tiles: warmer, flatter, tighter radii */
+.panel,
+.stat {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.stat {
+  transition: border-color 0.12s;
+}
+.stat:hover {
+  border-color: var(--border-strong);
+}
+.org-mark,
+.space-mark {
+  border-radius: 6px;
+  letter-spacing: -0.02em;
+}
+.org-switcher {
+  border: 1px solid transparent;
+}
+.org-switcher:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.org-name {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- board columns read as NevTan eyebrows */
+.column-head {
+  padding-bottom: 8px;
+}
+.column-title {
+  color: var(--text-2);
+}
+
+/* ---------- pill badges, as on the NevTan pricing cards */
+.badge,
+.role-tag,
+.tag,
+.list-tag {
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.role-tag {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.auth-aside h2 {
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+/* ---------- primary button lift */
+.btn-primary {
+  box-shadow: 0 1px 2px rgba(31, 79, 71, 0.18);
+}
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 2px 6px rgba(31, 79, 71, 0.22);
+}
+
+/* ---------- auth aside: the NevTan hero gradient, mint → paper, dark ink */
+.auth-aside {
+  background: linear-gradient(135deg, #d8f6ec 0%, #eaf8f3 35%, #f1f6f4 70%, #f6f8fb 100%);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+.auth-aside::after {
+  /* soft emerald bloom, echoing the marketing hero */
+  content: '';
+  position: absolute;
+  inset: auto -20% -35% -10%;
+  height: 60%;
+  background: radial-gradient(60% 100% at 30% 100%, rgba(29, 158, 117, 0.18), transparent 70%);
+  pointer-events: none;
+}
+.auth-aside-inner {
+  position: relative;
+  z-index: 1;
+}
+.auth-aside h2 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #0a0a0a;
+}
+[data-theme='dark'] .auth-aside {
+  background: linear-gradient(135deg, #103b32 0%, #112a26 45%, #0e1211 100%);
+  color: var(--text);
+}
+[data-theme='dark'] .auth-aside h2 {
+  color: var(--text);
+}
+
+/* ---------- kill the browser's blue autofill wash on inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  caret-color: var(--text);
+  border-radius: var(--radius-sm);
+  /* Chrome re-applies its own background after a beat; outrun it. */
+  transition: background-color 100000s ease-in-out 0s;
+}
+input:-webkit-autofill::first-line {
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+/* ======================================================================
+   Home — hero band, explanatory graphics, green right-hand column
+   ====================================================================== */
+
+/* ---------- hero */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(29, 158, 117, 0.22);
+  border-radius: 14px;
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(29, 158, 117, 0.14), transparent 62%),
+    linear-gradient(135deg, var(--brand-mint) 0%, var(--surface) 62%);
+  overflow: hidden;
+}
+.home-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+.home-hero-eyebrow {
+  display: block;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+.home-hero h1 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+.home-hero p {
+  color: var(--text-2);
+  max-width: 54ch;
+}
+.home-hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.hero-art {
+  width: 300px;
+  height: 170px;
+  flex-shrink: 0;
+}
+.ha-col {
+  fill: var(--accent);
+  opacity: 0.07;
+}
+.ha-head {
+  fill: var(--accent);
+  opacity: 0.5;
+}
+.ha-card {
+  fill: var(--surface);
+  stroke: rgba(31, 79, 71, 0.16);
+  stroke-width: 1;
+}
+.ha-float {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 6px 10px rgba(16, 48, 40, 0.18));
+}
+.ha-line {
+  fill: var(--text-3);
+  opacity: 0.32;
+}
+.ha-line-strong {
+  fill: var(--accent);
+  opacity: 0.62;
+}
+.ha-target {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  opacity: 0.5;
+}
+.ha-arrow {
+  stroke: var(--accent);
+  fill: none;
+  opacity: 0.85;
+}
+.ha-dot {
+  fill: var(--brand-mid);
+}
+.ha-dot-2 {
+  fill: var(--accent);
+}
+[data-theme='dark'] .ha-card {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- green right-hand column */
+.panel-green {
+  border-color: rgba(29, 158, 117, 0.22);
+  background: linear-gradient(170deg, var(--brand-mint) 0%, var(--surface) 46%);
+}
+.panel-green .panel-head h2 {
+  color: var(--accent-text);
+}
+.panel-green .bar-track {
+  background: rgba(29, 158, 117, 0.14);
+}
+.panel-green .space-link {
+  border-color: rgba(29, 158, 117, 0.25);
+  background: var(--surface);
+}
+.panel-green .space-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+[data-theme='dark'] .panel-green {
+  background: linear-gradient(170deg, rgba(47, 194, 148, 0.09) 0%, var(--surface) 46%);
+}
+
+/* ---------- "how it works" guide */
+.guide {
+  margin-top: 18px;
+}
+.guide-chain {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.guide-chain > li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 190px;
+}
+.guide-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.guide-node-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.guide-node-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.guide-node-text strong {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.guide-arrow {
+  color: var(--accent);
+  opacity: 0.55;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.guide-views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.guide-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(29, 158, 117, 0.2);
+  background: linear-gradient(170deg, var(--brand-mint), var(--surface) 70%);
+}
+.guide-view-icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid rgba(29, 158, 117, 0.25);
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+.guide-view strong {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-theme='dark'] .guide-view {
+  background: linear-gradient(170deg, rgba(47, 194, 148, 0.1), var(--surface) 70%);
+}
+
+@media (max-width: 1100px) {
+  .hero-art {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .guide-views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-hero {
+    padding: 20px;
+  }
+  .home-hero h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .guide-views {
+    grid-template-columns: 1fr;
+  }
+  .guide-arrow {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   Sign-in — the showcase column
+   The point of this panel is to answer "what is this?" before anyone has
+   an account: the hierarchy, a real-looking list, and the four views.
+   ====================================================================== */
+
+.auth-aside {
+  padding: 40px 48px;
+}
+.auth-aside-inner {
+  max-width: 440px;
+  width: 100%;
+}
+.auth-eyebrow {
+  display: block;
+  color: var(--accent-hover);
+  margin-bottom: 10px;
+}
+.auth-aside h2 {
+  font-size: 32px;
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+.auth-lead {
+  color: var(--brand-deep);
+  font-size: 14.5px;
+  line-height: 1.55;
+  max-width: 42ch;
+  margin: 0 0 20px;
+  opacity: 0.85;
+}
+
+/* ---------- Space - Folder - List - Task */
+.auth-chain {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  margin: 0 0 20px;
+}
+.auth-chain li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(31, 79, 71, 0.12);
+  color: var(--brand-deep);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.auth-chip .icon {
+  color: var(--accent);
+}
+.auth-chain-sep {
+  color: rgba(31, 79, 71, 0.35);
+}
+
+/* ---------- the product mock: one list, four ways to read it */
+.mock-wrap {
+  position: relative;
+  margin-bottom: 22px;
+}
+/* a second list peeking out behind, so the card reads as one of many */
+.mock-ghost {
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(31, 79, 71, 0.1);
+  box-shadow: 0 10px 24px rgba(12, 46, 38, 0.06);
+}
+.mock {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid rgba(31, 79, 71, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 18px 44px rgba(12, 46, 38, 0.14),
+    0 2px 6px rgba(12, 46, 38, 0.06);
+  overflow: hidden;
+}
+.mock-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.mock-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--accent);
+  flex: none;
+}
+.mock-head strong {
+  letter-spacing: -0.012em;
+}
+.mock-crumb {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+.mock-faces {
+  margin-left: auto;
+  display: flex;
+  padding-left: 6px;
+}
+.mock-faces span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border: 2px solid var(--surface);
+  margin-left: -6px;
+}
+.mock-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mock-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.mock-tab.on {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+}
+.mock-rows {
+  padding: 4px 6px;
+}
+.mock-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 8px;
+  font-size: 12.5px;
+}
+.mock-row + .mock-row {
+  border-top: 1px solid var(--border);
+}
+.mock-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.mock-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.mock-row.is-done .mock-title {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+.mock-tag {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-3);
+}
+.mock-tag-warn {
+  background: rgba(154, 106, 19, 0.13);
+  color: var(--warn);
+}
+.mock-tag-good {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.mock-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.mock-bar {
+  flex: 0 1 150px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.mock-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+/* ---------- the four claims, as tiles */
+.auth-tiles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.auth-tiles li {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(31, 79, 71, 0.1);
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+.auth-tile-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-mint);
+  color: var(--accent-hover);
+  margin-bottom: 5px;
+}
+.auth-tiles strong {
+  font-size: 12.5px;
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+.auth-tile-note {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ---------- a quiet entrance; the panel assembles itself */
+.auth-aside-inner > * {
+  animation: auth-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.auth-aside-inner > *:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.auth-aside-inner > *:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.auth-aside-inner > *:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.auth-aside-inner > *:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.auth-aside-inner > *:nth-child(6) {
+  animation-delay: 0.26s;
+}
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-aside-inner > * {
+    animation: none;
+  }
+}
+
+/* ---------- demo accounts read as people, not as rows of text */
+.demo-account {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+}
+.demo-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.demo-account-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.demo-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+/* the domain matters here — it is how the two tenants tell themselves apart */
+.demo-email {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo-go {
+  flex: none;
+  color: var(--text-3);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.demo-account:hover .demo-go,
+.demo-account:focus-visible .demo-go {
+  opacity: 1;
+  transform: none;
+  color: var(--accent);
+}
+
+/* ---------- dark */
+[data-theme='dark'] .auth-eyebrow {
+  color: var(--accent);
+}
+[data-theme='dark'] .auth-lead {
+  color: #bfe8d9;
+}
+[data-theme='dark'] .auth-chip,
+[data-theme='dark'] .auth-tiles li {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+[data-theme='dark'] .auth-chip {
+  color: #cfeadf;
+}
+[data-theme='dark'] .auth-chain-sep {
+  color: rgba(255, 255, 255, 0.3);
+}
+[data-theme='dark'] .mock {
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+[data-theme='dark'] .mock-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+[data-theme='dark'] .auth-tile-icon {
+  background: rgba(47, 194, 148, 0.14);
+  color: var(--accent);
+}
+
+/* ---------- short windows: shed the least load-bearing parts first */
+@media (max-height: 820px) {
+  .auth-aside {
+    padding: 32px 40px;
+  }
+  .auth-aside h2 {
+    font-size: 28px;
+  }
+  .auth-tile-note {
+    display: none;
+  }
+}
+@media (max-height: 640px) {
+  /* the lead sentence stays — it is the one line that explains the product */
+  .auth-tiles {
+    display: none;
   }
 }

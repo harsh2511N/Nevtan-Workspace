@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { DB, Organization, User, Workspace } from './types';
 import * as api from './mock/api';
 import { ApiError } from './mock/api';
-import { createSeed, DB_VERSION } from './mock/seed';
+import { createSeed, DB_VERSION, migrateColors } from './mock/seed';
 
 // "Session" = the mock equivalent of an HttpOnly session cookie. Only the
 // user id is stored; the fake database is persisted to localStorage so every
@@ -75,7 +75,11 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState<DB>(() => {
     const stored = load<DB>(DB_KEY);
-    return stored && stored.version === DB_VERSION ? stored : createSeed();
+    if (!stored) return createSeed();
+    if (stored.version === DB_VERSION) return stored;
+    // Re-skins only change colors, so existing data is repainted, not dropped.
+    if (stored.version >= 3) return migrateColors(stored);
+    return createSeed();
   });
   const [session, setSession] = useState<string | null>(() => load<string>(SESSION_KEY));
   const [prefs, setPrefsState] = useState<Prefs>(() => ({ theme: 'light', simulateErrors: false, latency: true, ...(load<Prefs>(PREFS_KEY) ?? {}) }));

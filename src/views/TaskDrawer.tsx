@@ -396,7 +396,7 @@ function Subtasks({ task, canWrite }: { task: Task; canWrite: boolean }) {
             <li key={s.id} className={cx(isDone && 'is-done')}>
               <button
                 className={cx('checkbox', isDone && 'on')}
-                style={{ ['--st' as string]: '#16a34a' }}
+                style={{ ['--st' as string]: '#1d9e75' }}
                 disabled={!canWrite}
                 aria-pressed={isDone}
                 aria-label={isDone ? `Reopen ${s.title}` : `Complete ${s.title}`}

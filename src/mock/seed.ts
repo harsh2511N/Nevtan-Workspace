@@ -5,7 +5,63 @@ import type { DB, Priority, Task, TaskActivity, TaskComment } from '../types';
 import { addDays, todayYmd } from '../utils';
 import { defaultStatuses, hashToken } from './api';
 
-export const DB_VERSION = 3;
+export const DB_VERSION = 5;
+
+/** v3 (violet/slate) → v4 NevTan palette, including status colours. */
+const V4_COLORS: Record<string, string> = {
+  '#6a4cf5': '#1d9e75',
+  '#0284c7': '#14776b',
+  '#ea580c': '#5c7f2f',
+  '#059669': '#2d6e63',
+  '#db2777': '#2f7d5a',
+  '#ca8a04': '#5c7f2f',
+  '#0d9488': '#3b7d6e',
+  '#64748b': '#8a8881',
+  '#3b82f6': '#2d6e63',
+  '#d97706': '#9a6a13',
+  '#16a34a': '#1d9e75',
+  '#0ea5e9': '#14776b',
+  '#f97316': '#5c7f2f',
+  '#10b981': '#2d6e63',
+  '#ec4899': '#2f7d5a',
+  '#eab308': '#5c7f2f',
+  '#14b8a6': '#14776b',
+  '#8b5cf6': '#0f6e56',
+};
+
+/**
+ * v4 → v5: decorative colours (people, workspaces, spaces) become green shades.
+ * Status colours are deliberately NOT remapped here — amber "In Review" and the
+ * neutral "To Do" carry meaning, so they stay as they are.
+ */
+const V5_DECOR: Record<string, string> = {
+  '#3f6f8f': '#14776b',
+  '#9a4f6a': '#2f7d5a',
+  '#7a5ea8': '#0f6e56',
+  '#a7682a': '#14776b',
+  '#a72525': '#1f4f47',
+  '#9a6a13': '#5c7f2f',
+  '#5b5a55': '#3b7d6e',
+};
+
+/**
+ * Re-skins stored data in place. A re-skin only changes colours, so every
+ * account, task and comment the user already has is kept.
+ */
+export function migrateColors(db: DB): DB {
+  const from = db.version ?? 0;
+  const apply = (map: Record<string, string>, withStatuses: boolean) => {
+    const paint = (c: string) => map[(c ?? '').toLowerCase()] ?? c;
+    db.users.forEach((u) => (u.color = paint(u.color)));
+    db.workspaces.forEach((w) => (w.color = paint(w.color)));
+    db.spaces.forEach((sp) => (sp.color = paint(sp.color)));
+    if (withStatuses) db.statuses.forEach((st) => (st.color = paint(st.color)));
+  };
+  if (from <= 3) apply(V4_COLORS, true);
+  if (from <= 4) apply(V5_DECOR, false);
+  db.version = DB_VERSION;
+  return db;
+}
 
 const day = (n: number) => addDays(todayYmd(), n);
 const ago = (days: number, hour = 10, min = 0) => {
@@ -119,7 +175,7 @@ export function createSeed(): DB {
     t('tk_webinar', 'ls_launch', 'Customer webinar', 'todo', 'normal', ['u_sam'], 15, { startDate: day(13) }),
     t('tk_press', 'ls_launch', 'Press kit', 'done', 'low', ['u_sam'], -5),
 
-    t('tk_blog', 'ls_content', 'Blog: Why we built Nevtan Workspace', 'prog', 'normal', ['u_sam'], 2, { startDate: day(-1) }),
+    t('tk_blog', 'ls_content', 'Blog: Why we built NevTan Workspace', 'prog', 'normal', ['u_sam'], 2, { startDate: day(-1) }),
     t('tk_news', 'ls_content', 'Newsletter — December edition', 'todo', 'low', ['u_sam'], 8),
     t('tk_case', 'ls_content', 'Case study: pilot customer', 'todo', 'normal', [], 18),
     t('tk_oldpricing', 'ls_content', 'Old pricing page draft', 'todo', 'low', [], null, { archivedAt: ago(3) }),
@@ -155,13 +211,13 @@ export function createSeed(): DB {
   return {
     version: DB_VERSION,
     users: [
-      { id: 'u_alex', name: 'Alex Rivera', email: 'demo@nevtan.test', password: 'demo1234', color: '#6a4cf5', title: 'Product Lead', createdAt: ago(120) },
-      { id: 'u_priya', name: 'Priya Shah', email: 'priya@nevtan.test', password: 'demo1234', color: '#0284c7', title: 'Senior Engineer', createdAt: ago(110) },
-      { id: 'u_jordan', name: 'Jordan Lee', email: 'jordan@nevtan.test', password: 'demo1234', color: '#ea580c', title: 'Product Designer', createdAt: ago(100) },
-      { id: 'u_sam', name: 'Sam Okafor', email: 'sam@nevtan.test', password: 'demo1234', color: '#059669', title: 'Marketing Manager', createdAt: ago(90) },
-      { id: 'u_mei', name: 'Mei Tanaka', email: 'mei@nevtan.test', password: 'demo1234', color: '#db2777', title: 'Contractor (guest)', createdAt: ago(30) },
-      { id: 'u_bianca', name: 'Bianca Torres', email: 'bianca@orbit.test', password: 'demo1234', color: '#ca8a04', title: 'Studio Director', createdAt: ago(80) },
-      { id: 'u_leo', name: 'Leo Martins', email: 'leo@orbit.test', password: 'demo1234', color: '#0d9488', title: 'Designer', createdAt: ago(70) },
+      { id: 'u_alex', name: 'Alex Rivera', email: 'demo@nevtan.test', password: 'demo1234', color: '#1d9e75', title: 'Product Lead', createdAt: ago(120) },
+      { id: 'u_priya', name: 'Priya Shah', email: 'priya@nevtan.test', password: 'demo1234', color: '#14776b', title: 'Senior Engineer', createdAt: ago(110) },
+      { id: 'u_jordan', name: 'Jordan Lee', email: 'jordan@nevtan.test', password: 'demo1234', color: '#5c7f2f', title: 'Product Designer', createdAt: ago(100) },
+      { id: 'u_sam', name: 'Sam Okafor', email: 'sam@nevtan.test', password: 'demo1234', color: '#2d6e63', title: 'Marketing Manager', createdAt: ago(90) },
+      { id: 'u_mei', name: 'Mei Tanaka', email: 'mei@nevtan.test', password: 'demo1234', color: '#2f7d5a', title: 'Contractor (guest)', createdAt: ago(30) },
+      { id: 'u_bianca', name: 'Bianca Torres', email: 'bianca@orbit.test', password: 'demo1234', color: '#1f4f47', title: 'Studio Director', createdAt: ago(80) },
+      { id: 'u_leo', name: 'Leo Martins', email: 'leo@orbit.test', password: 'demo1234', color: '#3b7d6e', title: 'Designer', createdAt: ago(70) },
     ],
     orgs: [
       { id: 'org_nevtan', name: 'Nevtan Labs', slug: 'nevtan-labs', createdAt: ago(120) },
@@ -177,9 +233,9 @@ export function createSeed(): DB {
       { orgId: 'org_orbit', userId: 'u_leo', role: 'MEMBER', joinedAt: ago(70) },
     ],
     workspaces: [
-      { id: 'ws_prod', orgId: 'org_nevtan', name: 'Product & Engineering', color: '#6a4cf5', createdAt: ago(120) },
-      { id: 'ws_mkt', orgId: 'org_nevtan', name: 'Marketing', color: '#db2777', createdAt: ago(90) },
-      { id: 'ws_client', orgId: 'org_orbit', name: 'Client Projects', color: '#ca8a04', createdAt: ago(80) },
+      { id: 'ws_prod', orgId: 'org_nevtan', name: 'Product & Engineering', color: '#1d9e75', createdAt: ago(120) },
+      { id: 'ws_mkt', orgId: 'org_nevtan', name: 'Marketing', color: '#2f7d5a', createdAt: ago(90) },
+      { id: 'ws_client', orgId: 'org_orbit', name: 'Client Projects', color: '#5c7f2f', createdAt: ago(80) },
     ],
     statuses: [
       ...defaultStatuses('ws_prod', ['st_prod_todo', 'st_prod_prog', 'st_prod_review', 'st_prod_done']),
@@ -187,11 +243,11 @@ export function createSeed(): DB {
       ...defaultStatuses('ws_client', ['st_client_todo', 'st_client_prog', 'st_client_review', 'st_client_done']),
     ],
     spaces: [
-      { id: 'sp_eng', workspaceId: 'ws_prod', name: 'Engineering', color: '#6a4cf5', createdAt: ago(120) },
-      { id: 'sp_design', workspaceId: 'ws_prod', name: 'Design', color: '#ea580c', createdAt: ago(100) },
-      { id: 'sp_campaigns', workspaceId: 'ws_mkt', name: 'Campaigns', color: '#db2777', createdAt: ago(90) },
-      { id: 'sp_acme', workspaceId: 'ws_client', name: 'Acme Rebrand', color: '#ca8a04', createdAt: ago(80) },
-      { id: 'sp_ops', workspaceId: 'ws_client', name: 'Studio Ops', color: '#0d9488', createdAt: ago(80) },
+      { id: 'sp_eng', workspaceId: 'ws_prod', name: 'Engineering', color: '#2d6e63', createdAt: ago(120) },
+      { id: 'sp_design', workspaceId: 'ws_prod', name: 'Design', color: '#5c7f2f', createdAt: ago(100) },
+      { id: 'sp_campaigns', workspaceId: 'ws_mkt', name: 'Campaigns', color: '#2f7d5a', createdAt: ago(90) },
+      { id: 'sp_acme', workspaceId: 'ws_client', name: 'Acme Rebrand', color: '#14776b', createdAt: ago(80) },
+      { id: 'sp_ops', workspaceId: 'ws_client', name: 'Studio Ops', color: '#3b7d6e', createdAt: ago(80) },
     ],
     folders: [{ id: 'fd_platform', spaceId: 'sp_eng', name: 'Platform' }],
     lists: [

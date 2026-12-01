@@ -4,7 +4,9 @@ import { ApiError } from '../mock/api';
 import * as api from '../mock/api';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../mock/seed';
 import { go, href, useRoute } from '../router';
-import { Field, Icon, Logo } from '../components/ui';
+import { Field, Icon, Wordmark } from '../components/ui';
+import { AuthChain, AuthHighlights, ProductMock } from '../components/AuthArt';
+import { initials } from '../utils';
 
 function AuthLayout({ children, aside = true }: { children: ReactNode; aside?: boolean }) {
   return (
@@ -12,45 +14,32 @@ function AuthLayout({ children, aside = true }: { children: ReactNode; aside?: b
       <main className="auth-main">
         <div className="auth-card">
           <div className="auth-brand">
-            <Logo size={32} />
-            <span>Nevtan Workspace</span>
+            <Wordmark size={34} />
           </div>
           {children}
         </div>
         <p className="auth-foot muted small">Clickable mockup · dummy data stored in this browser only</p>
       </main>
       {aside && (
-        <aside className="auth-aside" aria-hidden="true">
+        <aside className="auth-aside">
           <div className="auth-aside-inner">
+            <span className="eyebrow auth-eyebrow">NevTan Workspace</span>
             <h2>Plan, track and ship work — together.</h2>
-            <ul>
-              <li>
-                <Icon name="grid" /> Spaces, folders and lists for every team
-              </li>
-              <li>
-                <Icon name="board" /> List, Board, Calendar and Timeline views
-              </li>
-              <li>
-                <Icon name="message" /> Comments, mentions and an activity trail
-              </li>
-              <li>
-                <Icon name="shield" /> Strict organization-level tenancy
-              </li>
-            </ul>
-            <div className="auth-preview">
-              {['Implement refresh-token rotation', 'Launch landing page copy', 'Interview 6 pilot customers'].map((t, i) => (
-                <div key={t} className="auth-preview-row">
-                  <span className="status-dot" style={{ background: ['#3b82f6', '#d97706', '#64748b'][i] }} />
-                  {t}
-                </div>
-              ))}
-            </div>
+            <p className="auth-lead">
+              Give every team a space, break the work down into lists and tasks, then read that same plan four different ways.
+            </p>
+            <AuthChain />
+            <ProductMock />
+            <AuthHighlights />
           </div>
         </aside>
       )}
     </div>
   );
 }
+
+/** Avatar tints for the demo list, from the same green ramp the app seeds with. */
+const DEMO_COLORS = ['#1d9e75', '#5c7f2f', '#2f7d5a', '#1f4f47'];
 
 const nextAfterAuth = (next: string | null) => {
   if (next && /^[a-z0-9/_-]+$/i.test(next)) go(next);
@@ -102,18 +91,28 @@ export function LoginPage() {
         </button>
       </form>
       <p className="muted small center">
-        New to Nevtan? <a href={href('register', { next: query.get('next') })}>Create an account</a>
+        New to NevTan? <a href={href('register', { next: query.get('next') })}>Create an account</a>
       </p>
       <div className="demo-box">
         <div className="demo-title">
           <Icon name="sparkle" /> Demo accounts <span className="muted">(password {DEMO_PASSWORD})</span>
         </div>
-        {DEMO_ACCOUNTS.map((a) => (
-          <button key={a.email} className="demo-account" disabled={busy} onClick={() => submit(undefined, { email: a.email, password: DEMO_PASSWORD })}>
-            <span>{a.label}</span>
-            <span className="muted small">{a.email}</span>
-          </button>
-        ))}
+        {DEMO_ACCOUNTS.map((a, i) => {
+          const [name, role] = a.label.split(' — ');
+          return (
+            <button key={a.email} className="demo-account" disabled={busy} onClick={() => submit(undefined, { email: a.email, password: DEMO_PASSWORD })}>
+              <span className="demo-avatar" style={{ background: DEMO_COLORS[i % DEMO_COLORS.length] }}>
+                {initials(name)}
+              </span>
+              <span className="demo-account-text">
+                <span className="demo-name">{name}</span>
+                <span className="muted small">{role ?? ''}</span>
+                <span className="demo-email">{a.email}</span>
+              </span>
+              <Icon name="arrowRight" size={14} className="demo-go" />
+            </button>
+          );
+        })}
       </div>
     </AuthLayout>
   );

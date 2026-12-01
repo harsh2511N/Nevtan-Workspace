@@ -269,7 +269,7 @@ export function register(db: DB, input: { name: string; email: string; password:
   if (!EMAIL_RE.test(email)) throw invalid('Enter a valid email address');
   if ((input.password ?? '').length < 8) throw invalid('Password must be at least 8 characters');
   if (db.users.some((u) => u.email === email)) throw conflict('An account with this email already exists');
-  const palette = ['#6a4cf5', '#0ea5e9', '#f97316', '#10b981', '#ec4899', '#eab308', '#14b8a6', '#8b5cf6'];
+  const palette = ['#1d9e75', '#0f6e56', '#2d6e63', '#1f4f47', '#2f7d5a', '#14776b', '#5c7f2f', '#3b7d6e'];
   const user: User = {
     id: uid(),
     name,
@@ -308,10 +308,10 @@ export function updateProfile(db: DB, userId: string, patch: { name?: string; ti
 
 export function defaultStatuses(wsId: string, ids?: string[]): TaskStatus[] {
   const base: Omit<TaskStatus, 'id' | 'workspaceId' | 'position'>[] = [
-    { name: 'To Do', color: '#64748b', isDone: false },
-    { name: 'In Progress', color: '#3b82f6', isDone: false },
-    { name: 'In Review', color: '#d97706', isDone: false },
-    { name: 'Done', color: '#16a34a', isDone: true },
+    { name: 'To Do', color: '#8a8881', isDone: false },
+    { name: 'In Progress', color: '#2d6e63', isDone: false },
+    { name: 'In Review', color: '#9a6a13', isDone: false },
+    { name: 'Done', color: '#1d9e75', isDone: true },
   ];
   return base.map((s, i) => ({ ...s, id: ids?.[i] ?? uid(), workspaceId: wsId, position: i }));
 }
@@ -325,17 +325,17 @@ function bootstrapOrg(db: DB, userId: string, name: string): Organization {
 }
 
 function createWorkspaceRaw(db: DB, orgId: string, name: string, userId: string, starter: boolean) {
-  const ws: Workspace = { id: uid(), orgId, name, color: '#6a4cf5', createdAt: nowIso() };
+  const ws: Workspace = { id: uid(), orgId, name, color: '#1d9e75', createdAt: nowIso() };
   db.workspaces.push(ws);
   const statuses = defaultStatuses(ws.id);
   db.statuses.push(...statuses);
-  const space: Space = { id: uid(), workspaceId: ws.id, name: 'General', color: '#6a4cf5', createdAt: nowIso() };
+  const space: Space = { id: uid(), workspaceId: ws.id, name: 'General', color: '#2d6e63', createdAt: nowIso() };
   db.spaces.push(space);
   const list: TaskList = { id: uid(), spaceId: space.id, folderId: null, name: starter ? 'Getting started' : 'Tasks', createdAt: nowIso() };
   db.lists.push(list);
   if (starter) {
     const seeds: [string, number, Priority][] = [
-      ['Welcome to Nevtan Workspace — open me', 0, 'high'],
+      ['Welcome to NevTan Workspace — open me', 0, 'high'],
       ['Drag this card to another column in Board view', 0, 'normal'],
       ['Create your first space and list from the sidebar', 1, 'normal'],
       ['Invite a teammate from Members', 0, 'low'],
@@ -390,7 +390,7 @@ export function createSpace(db: DB, userId: string, input: { workspaceId: string
   const name = requireName(input.name, 'Space name');
   if (db.spaces.some((s) => s.workspaceId === input.workspaceId && s.name.toLowerCase() === name.toLowerCase()))
     throw conflict('A space with that name already exists');
-  const color = input.color && COLOR_RE.test(input.color) ? input.color : '#6a4cf5';
+  const color = input.color && COLOR_RE.test(input.color) ? input.color : '#2d6e63';
   const space: Space = { id: uid(), workspaceId: input.workspaceId, name, color, createdAt: nowIso() };
   db.spaces.push(space);
   return space;
@@ -473,7 +473,7 @@ export function addStatus(db: DB, userId: string, wsId: string, input: { name: s
     id: uid(),
     workspaceId: wsId,
     name,
-    color: COLOR_RE.test(input.color) ? input.color : '#64748b',
+    color: COLOR_RE.test(input.color) ? input.color : '#8a8881',
     position: Math.max(-1, ...existing.map((s) => s.position)) + 1,
     isDone: !!input.isDone,
   };

@@ -38,7 +38,7 @@ export default function App() {
     } catch {
       t = 'Not found';
     }
-    document.title = `${t ? `${t} · ` : ''}Nevtan Workspace`;
+    document.title = `${t ? `${t} · ` : ''}NevTan Workspace`;
   }, [r0, r1, db, me]);
 
   if (r0 === 'invite' && r1)

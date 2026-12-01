@@ -453,7 +453,7 @@ function Sidebar({ route }: { route: Route }) {
         </button>
       </div>
       <div className="sidebar-brand">
-        <Logo size={16} /> Nevtan Workspace
+        <Logo size={15} /> <span>NevTan Workspace</span>
       </div>
     </nav>
   );
